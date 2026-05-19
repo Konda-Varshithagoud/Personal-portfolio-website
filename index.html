@@ -1,0 +1,1426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="description" content="Alex Rivera — Full-Stack Developer & UX Designer crafting thoughtful digital experiences from Los Angeles, CA." />
+  <meta name="keywords" content="full-stack developer, UX designer, portfolio, web development, React, Node.js" />
+  <meta name="author" content="Alex Rivera" />
+  <meta name="robots" content="index, follow" />
+  <meta name="theme-color" content="#0a0a0a" />
+
+  <!-- Open Graph -->
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Alex Rivera — Developer & Designer" />
+  <meta property="og:description" content="Full-Stack Developer & UX Designer crafting thoughtful digital experiences." />
+  <meta property="og:url" content="https://alexrivera.dev" />
+  <meta property="og:image" content="https://alexrivera.dev/og-image.jpg" />
+  <meta property="og:image:alt" content="Alex Rivera portfolio preview" />
+  <meta property="og:locale" content="en_US" />
+
+  <!-- Twitter Card -->
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Alex Rivera — Developer & Designer" />
+  <meta name="twitter:description" content="Full-Stack Developer & UX Designer crafting thoughtful digital experiences." />
+  <meta name="twitter:image" content="https://alexrivera.dev/og-image.jpg" />
+  <meta name="twitter:image:alt" content="Alex Rivera portfolio preview" />
+
+  <!-- Canonical -->
+  <link rel="canonical" href="https://alexrivera.dev" />
+
+  <!-- Structured Data -->
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@type": "Person",
+    "name": "Alex Rivera",
+    "url": "https://alexrivera.dev",
+    "jobTitle": "Full-Stack Developer & UX Designer",
+    "address": { "@type": "PostalAddress", "addressLocality": "Los Angeles", "addressRegion": "CA" },
+    "sameAs": [
+      "https://github.com/alexrivera",
+      "https://linkedin.com/in/alexrivera"
+    ]
+  }
+  </script>
+
+  <title>Alex Rivera — Developer & Designer</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,600;1,300;1,400&family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+
+  <style>
+    /* ── Design tokens ───────────────────────────── */
+    :root {
+      --ink:        #0e0d0b;
+      --paper:      #f5f2ec;
+      --cream:      #ede9e0;
+      --accent:     #b85c2a;
+      --accent-dim: #e8c9b4;
+      --muted:      #7a7469;
+      --border:     #d4cfc6;
+
+      --font-serif: 'Cormorant Garamond', Georgia, serif;
+      --font-mono:  'DM Mono', 'Courier New', monospace;
+
+      --space-xs:  0.25rem;
+      --space-sm:  0.5rem;
+      --space-md:  1rem;
+      --space-lg:  2rem;
+      --space-xl:  4rem;
+      --space-2xl: 8rem;
+
+      --radius: 2px;
+      --max-w: 1100px;
+      --transition: 220ms ease;
+    }
+
+    /* ── Reset & base ────────────────────────────── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    html {
+      scroll-behavior: smooth;
+      font-size: clamp(15px, 1.1vw, 17px);
+    }
+
+    body {
+      font-family: var(--font-serif);
+      background: var(--paper);
+      color: var(--ink);
+      line-height: 1.7;
+      -webkit-font-smoothing: antialiased;
+    }
+
+    img { display: block; max-width: 100%; }
+    a   { color: inherit; text-decoration: none; }
+
+    /* ── Skip link ───────────────────────────────── */
+    .skip-link {
+      position: absolute;
+      top: -9999px; left: 1rem;
+      background: var(--accent);
+      color: #fff;
+      padding: 0.5rem 1rem;
+      font-family: var(--font-mono);
+      font-size: 0.8rem;
+      border-radius: var(--radius);
+      z-index: 9999;
+      transition: top var(--transition);
+    }
+    .skip-link:focus { top: 1rem; }
+
+    /* ── Focus ring ──────────────────────────────── */
+    :focus-visible {
+      outline: 2px solid var(--accent);
+      outline-offset: 3px;
+    }
+
+    /* ── Header / Nav ────────────────────────────── */
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      background: rgba(245, 242, 236, 0.92);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .header-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 0 var(--space-lg);
+      height: 64px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .site-logo {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+    .site-logo span { color: var(--accent); }
+
+    /* Hamburger (mobile) */
+    .nav-toggle {
+      display: none;
+      background: none;
+      border: 1px solid var(--border);
+      padding: var(--space-xs) var(--space-sm);
+      cursor: pointer;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      color: var(--ink);
+      border-radius: var(--radius);
+    }
+
+    nav[aria-label="Main navigation"] ul {
+      display: flex;
+      gap: var(--space-lg);
+      list-style: none;
+    }
+
+    nav[aria-label="Main navigation"] a {
+      font-family: var(--font-mono);
+      font-size: 0.76rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--muted);
+      transition: color var(--transition);
+      position: relative;
+      padding-bottom: 2px;
+    }
+    nav[aria-label="Main navigation"] a::after {
+      content: '';
+      position: absolute;
+      bottom: 0; left: 0;
+      width: 0; height: 1px;
+      background: var(--accent);
+      transition: width var(--transition);
+    }
+    nav[aria-label="Main navigation"] a:hover,
+    nav[aria-label="Main navigation"] a[aria-current="page"] {
+      color: var(--ink);
+    }
+    nav[aria-label="Main navigation"] a:hover::after,
+    nav[aria-label="Main navigation"] a[aria-current="page"]::after {
+      width: 100%;
+    }
+
+    /* ── Hero ────────────────────────────────────── */
+    #hero {
+      min-height: calc(100vh - 64px);
+      display: grid;
+      place-items: center;
+      padding: var(--space-2xl) var(--space-lg);
+      position: relative;
+      overflow: hidden;
+    }
+
+    #hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background:
+        radial-gradient(ellipse 60% 50% at 80% 20%, rgba(184,92,42,0.08) 0%, transparent 70%),
+        radial-gradient(ellipse 40% 60% at 10% 80%, rgba(184,92,42,0.05) 0%, transparent 70%);
+      pointer-events: none;
+    }
+
+    .hero-grid {
+      max-width: var(--max-w);
+      width: 100%;
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: center;
+    }
+
+    .hero-eyebrow {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-md);
+      display: flex;
+      align-items: center;
+      gap: var(--space-sm);
+    }
+    .hero-eyebrow::before {
+      content: '';
+      display: inline-block;
+      width: 2rem;
+      height: 1px;
+      background: var(--accent);
+    }
+
+    h1 {
+      font-size: clamp(2.8rem, 6vw, 5.5rem);
+      font-weight: 300;
+      line-height: 1.05;
+      letter-spacing: -0.02em;
+      color: var(--ink);
+      margin-bottom: var(--space-lg);
+    }
+    h1 em {
+      font-style: italic;
+      color: var(--accent);
+    }
+
+    .hero-desc {
+      font-size: 1.15rem;
+      color: var(--muted);
+      max-width: 38ch;
+      margin-bottom: var(--space-xl);
+      font-weight: 300;
+    }
+
+    .cta-group {
+      display: flex;
+      gap: var(--space-md);
+      flex-wrap: wrap;
+    }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      gap: var(--space-sm);
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-mono);
+      font-size: 0.75rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      border-radius: var(--radius);
+      cursor: pointer;
+      transition: background var(--transition), color var(--transition), border-color var(--transition);
+      border: 1px solid transparent;
+    }
+    .btn-primary {
+      background: var(--ink);
+      color: var(--paper);
+      border-color: var(--ink);
+    }
+    .btn-primary:hover {
+      background: var(--accent);
+      border-color: var(--accent);
+    }
+    .btn-outline {
+      background: transparent;
+      color: var(--ink);
+      border-color: var(--border);
+    }
+    .btn-outline:hover {
+      border-color: var(--accent);
+      color: var(--accent);
+    }
+
+    /* Hero visual */
+    .hero-visual {
+      position: relative;
+      aspect-ratio: 4/5;
+      max-height: 520px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .hero-frame {
+      width: 100%;
+      height: 100%;
+      background: var(--cream);
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      position: relative;
+      overflow: hidden;
+    }
+
+    .hero-frame::after {
+      content: 'AR';
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-serif);
+      font-size: 9rem;
+      font-weight: 300;
+      color: var(--border);
+      letter-spacing: -0.05em;
+    }
+
+    .hero-tag {
+      position: absolute;
+      bottom: -1rem;
+      right: -1rem;
+      background: var(--accent);
+      color: var(--paper);
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      padding: 0.5rem 1rem;
+      border-radius: var(--radius);
+    }
+
+    /* ── Utility ─────────────────────────────────── */
+    .section-wrap {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--space-2xl) var(--space-lg);
+    }
+
+    .section-header {
+      display: flex;
+      align-items: baseline;
+      gap: var(--space-lg);
+      margin-bottom: var(--space-xl);
+    }
+
+    .section-number {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      color: var(--accent);
+    }
+
+    h2 {
+      font-size: clamp(2rem, 4vw, 3.2rem);
+      font-weight: 300;
+      letter-spacing: -0.02em;
+    }
+
+    h3 {
+      font-size: 1.4rem;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+    }
+
+    /* ── About ───────────────────────────────────── */
+    #about {
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .about-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .about-copy p {
+      font-size: 1.1rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: var(--space-md);
+    }
+    .about-copy p strong {
+      color: var(--ink);
+      font-weight: 400;
+    }
+
+    .skills-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .skill-group {
+      border-top: 1px solid var(--border);
+      padding-top: var(--space-md);
+    }
+
+    .skill-group h3 {
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-sm);
+      font-weight: 500;
+    }
+
+    .skill-group ul {
+      list-style: none;
+    }
+    .skill-group li {
+      font-size: 0.9rem;
+      color: var(--muted);
+      padding: 2px 0;
+      font-weight: 300;
+    }
+
+    /* ── Work / Projects ─────────────────────────── */
+    .projects-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: var(--space-lg);
+    }
+
+    article.project-card {
+      border: 1px solid var(--border);
+      border-radius: 4px;
+      overflow: hidden;
+      background: var(--cream);
+      transition: transform var(--transition), box-shadow var(--transition);
+    }
+    article.project-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 12px 40px rgba(14,13,11,0.08);
+    }
+
+    .project-thumb {
+      aspect-ratio: 16/9;
+      background: var(--accent-dim);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .project-thumb-label {
+      position: absolute;
+      inset: 0;
+      display: grid;
+      place-items: center;
+      font-family: var(--font-mono);
+      font-size: 0.7rem;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--accent);
+    }
+
+    .project-body {
+      padding: var(--space-lg);
+    }
+
+    .project-meta {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-sm);
+    }
+
+    .project-body h3 {
+      margin-bottom: var(--space-sm);
+    }
+
+    .project-body p {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: var(--space-md);
+    }
+
+    .tag-list {
+      display: flex;
+      flex-wrap: wrap;
+      gap: var(--space-xs);
+      margin-bottom: var(--space-md);
+      list-style: none;
+    }
+
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      padding: 2px 8px;
+      border-radius: 2px;
+      color: var(--muted);
+    }
+
+    .project-links {
+      display: flex;
+      gap: var(--space-md);
+    }
+
+    .project-links a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--ink);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: text-decoration-color var(--transition), color var(--transition);
+    }
+    .project-links a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* ── Timeline / Experience ───────────────────── */
+    #experience {
+      background: var(--cream);
+      border-top: 1px solid var(--border);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .timeline {
+      position: relative;
+      padding-left: 2rem;
+    }
+    .timeline::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 0; bottom: 0;
+      width: 1px;
+      background: var(--border);
+    }
+
+    .timeline-item {
+      position: relative;
+      padding-bottom: var(--space-xl);
+    }
+    .timeline-item:last-child { padding-bottom: 0; }
+
+    .timeline-item::before {
+      content: '';
+      position: absolute;
+      left: -2.4rem;
+      top: 0.55rem;
+      width: 8px; height: 8px;
+      border-radius: 50%;
+      background: var(--accent);
+      border: 2px solid var(--paper);
+      box-shadow: 0 0 0 1px var(--accent);
+    }
+
+    .timeline-period {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: var(--space-xs);
+    }
+
+    .timeline-item h3 { margin-bottom: 2px; }
+
+    .timeline-company {
+      font-size: 0.9rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: var(--space-sm);
+    }
+
+    .timeline-desc {
+      font-size: 0.95rem;
+      color: var(--muted);
+      font-weight: 300;
+      max-width: 60ch;
+    }
+
+    /* ── Contact ─────────────────────────────────── */
+    .contact-grid {
+      display: grid;
+      grid-template-columns: 1fr 1.4fr;
+      gap: var(--space-xl);
+      align-items: start;
+    }
+
+    .contact-info p {
+      font-size: 1.05rem;
+      color: var(--muted);
+      font-weight: 300;
+      margin-bottom: var(--space-lg);
+    }
+
+    .contact-details {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+    }
+    .contact-details li {
+      display: flex;
+      gap: var(--space-sm);
+      align-items: baseline;
+    }
+    .contact-details .detail-label {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      min-width: 4.5rem;
+    }
+    .contact-details a {
+      font-size: 0.9rem;
+      color: var(--muted);
+      text-decoration: underline;
+      text-underline-offset: 3px;
+      text-decoration-color: var(--border);
+      transition: color var(--transition), text-decoration-color var(--transition);
+    }
+    .contact-details a:hover {
+      color: var(--accent);
+      text-decoration-color: var(--accent);
+    }
+
+    /* Form */
+    .contact-form {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-md);
+    }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: var(--space-md);
+    }
+
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-xs);
+    }
+
+    .field label {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--ink);
+    }
+
+    .field .required-mark {
+      color: var(--accent);
+      margin-left: 2px;
+    }
+
+    .field input,
+    .field textarea,
+    .field select {
+      width: 100%;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 0.65rem 0.9rem;
+      font-family: var(--font-serif);
+      font-size: 0.95rem;
+      color: var(--ink);
+      transition: border-color var(--transition);
+      appearance: none;
+    }
+    .field input:hover,
+    .field textarea:hover,
+    .field select:hover { border-color: var(--muted); }
+    .field input:focus,
+    .field textarea:focus,
+    .field select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 2px var(--accent-dim); }
+
+    .field input.error,
+    .field textarea.error { border-color: #c0392b; }
+
+    .field-error {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      color: #c0392b;
+      display: none;
+    }
+    .field-error.visible { display: block; }
+
+    .field textarea { resize: vertical; min-height: 140px; }
+
+    .form-status {
+      font-family: var(--font-mono);
+      font-size: 0.78rem;
+      padding: var(--space-sm) var(--space-md);
+      border-radius: var(--radius);
+      display: none;
+    }
+    .form-status.success {
+      display: block;
+      background: #e8f5e9;
+      color: #2e7d32;
+      border: 1px solid #a5d6a7;
+    }
+    .form-status.error-msg {
+      display: block;
+      background: #fce4ec;
+      color: #c62828;
+      border: 1px solid #f48fb1;
+    }
+
+    /* ── Footer ──────────────────────────────────── */
+    footer {
+      background: var(--ink);
+      color: var(--paper);
+      border-top: 1px solid #222;
+    }
+
+    .footer-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--space-xl) var(--space-lg);
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: var(--space-xl);
+      align-items: end;
+    }
+
+    .footer-brand {
+      font-family: var(--font-serif);
+      font-size: 2rem;
+      font-weight: 300;
+      letter-spacing: -0.02em;
+      margin-bottom: var(--space-sm);
+    }
+    .footer-brand em { font-style: italic; color: var(--accent-dim); }
+
+    .footer-copy {
+      font-family: var(--font-mono);
+      font-size: 0.68rem;
+      letter-spacing: 0.1em;
+      color: #666;
+    }
+
+    nav[aria-label="Footer navigation"] ul {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: var(--space-sm);
+      text-align: right;
+    }
+    nav[aria-label="Footer navigation"] a {
+      font-family: var(--font-mono);
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: #888;
+      transition: color var(--transition);
+    }
+    nav[aria-label="Footer navigation"] a:hover { color: var(--paper); }
+
+    .footer-bottom {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: var(--space-md) var(--space-lg);
+      border-top: 1px solid #1e1e1e;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+    .footer-bottom p {
+      font-family: var(--font-mono);
+      font-size: 0.65rem;
+      letter-spacing: 0.1em;
+      color: #444;
+    }
+
+    /* ── Reduced motion ──────────────────────────── */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { transition: none !important; animation: none !important; }
+      html { scroll-behavior: auto; }
+    }
+
+    /* ── Responsive ──────────────────────────────── */
+    @media (max-width: 768px) {
+      .hero-grid,
+      .about-grid,
+      .contact-grid,
+      .footer-inner { grid-template-columns: 1fr; }
+
+      .hero-visual { display: none; }
+
+      .form-row { grid-template-columns: 1fr; }
+
+      .nav-toggle { display: block; }
+
+      nav[aria-label="Main navigation"] {
+        position: absolute;
+        top: 64px; left: 0; right: 0;
+        background: var(--paper);
+        border-bottom: 1px solid var(--border);
+        padding: var(--space-md) var(--space-lg);
+        display: none;
+      }
+      nav[aria-label="Main navigation"].open { display: block; }
+      nav[aria-label="Main navigation"] ul {
+        flex-direction: column;
+        gap: var(--space-md);
+      }
+
+      nav[aria-label="Footer navigation"] ul { text-align: left; }
+      .footer-bottom { flex-direction: column; gap: var(--space-sm); text-align: center; }
+    }
+
+    /* ── Animations ──────────────────────────────── */
+    @keyframes fade-up {
+      from { opacity: 0; transform: translateY(16px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    .hero-text > * {
+      animation: fade-up 0.7s ease both;
+    }
+    .hero-text > *:nth-child(1) { animation-delay: 0.1s; }
+    .hero-text > *:nth-child(2) { animation-delay: 0.25s; }
+    .hero-text > *:nth-child(3) { animation-delay: 0.4s; }
+    .hero-text > *:nth-child(4) { animation-delay: 0.55s; }
+  </style>
+</head>
+
+<body>
+  <!-- ░░ Skip navigation ░░ -->
+  <a class="skip-link" href="#main-content">Skip to main content</a>
+
+  <!-- ░░ Page header ░░ -->
+  <header role="banner">
+    <div class="header-inner">
+      <a href="#hero" class="site-logo" aria-label="Alex Rivera — home">
+        Alex<span>.</span>Rivera
+      </a>
+
+      <button
+        class="nav-toggle"
+        aria-controls="primary-nav"
+        aria-expanded="false"
+        aria-label="Toggle navigation menu"
+        type="button"
+      >
+        Menu
+      </button>
+
+      <nav id="primary-nav" aria-label="Main navigation">
+        <ul role="list">
+          <li><a href="#hero"       aria-current="page">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <!-- ░░ Main content ░░ -->
+  <main id="main-content" tabindex="-1">
+
+    <!-- Hero -->
+    <section id="hero" aria-labelledby="hero-heading">
+      <div class="hero-grid">
+        <div class="hero-text">
+          <p class="hero-eyebrow" aria-hidden="true">Available for work · Los Angeles</p>
+          <h1 id="hero-heading">
+            Crafting<br /><em>digital</em><br />experiences.
+          </h1>
+          <p class="hero-desc">
+            I'm Alex Rivera, a full-stack developer and UX designer focused on
+            accessible, performant, and beautifully considered interfaces.
+          </p>
+          <nav aria-label="Quick links" class="cta-group">
+            <a href="#work" class="btn btn-primary" role="button">View my work</a>
+            <a href="#contact" class="btn btn-outline" role="button">Get in touch</a>
+          </nav>
+        </div>
+
+        <!-- Decorative portrait placeholder -->
+        <div class="hero-visual" aria-hidden="true" role="presentation">
+          <div class="hero-frame"></div>
+          <span class="hero-tag">Open to roles</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about" aria-labelledby="about-heading">
+      <div class="section-wrap">
+        <header class="section-header">
+          <span class="section-number" aria-hidden="true">01</span>
+          <h2 id="about-heading">About me</h2>
+        </header>
+
+        <div class="about-grid">
+          <div class="about-copy">
+            <p>
+              I've spent the last <strong>seven years</strong> at the intersection of engineering
+              and design — shipping products used by millions while advocating for
+              accessibility and inclusive design practices.
+            </p>
+            <p>
+              My approach is rooted in <strong>semantic HTML</strong>, progressive enhancement,
+              and the belief that the web should work for everyone, regardless of how
+              they access it.
+            </p>
+            <p>
+              When I'm not at a keyboard I'm trail-running in Griffith Park or
+              hunting for vintage cookbooks at the Echo Park flea market.
+            </p>
+          </div>
+
+          <div class="skills-grid" aria-label="Technical skills">
+            <div class="skill-group">
+              <h3>Front-end</h3>
+              <ul aria-label="Front-end technologies">
+                <li>HTML5 / CSS3</li>
+                <li>React &amp; Next.js</li>
+                <li>TypeScript</li>
+                <li>GSAP &amp; Framer</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Back-end</h3>
+              <ul aria-label="Back-end technologies">
+                <li>Node.js</li>
+                <li>PostgreSQL</li>
+                <li>GraphQL</li>
+                <li>AWS / Vercel</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Design</h3>
+              <ul aria-label="Design tools">
+                <li>Figma</li>
+                <li>Design systems</li>
+                <li>WCAG 2.2 AA/AAA</li>
+                <li>Usability testing</li>
+              </ul>
+            </div>
+            <div class="skill-group">
+              <h3>Process</h3>
+              <ul aria-label="Process and methodology">
+                <li>Agile / Scrum</li>
+                <li>CI/CD pipelines</li>
+                <li>Code review</li>
+                <li>Documentation</li>
+              </ul>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Work -->
+    <section id="work" aria-labelledby="work-heading">
+      <div class="section-wrap">
+        <header class="section-header">
+          <span class="section-number" aria-hidden="true">02</span>
+          <h2 id="work-heading">Selected work</h2>
+        </header>
+
+        <div class="projects-grid" role="list" aria-label="Project portfolio">
+
+          <article class="project-card" role="listitem" aria-labelledby="proj1-title">
+            <div class="project-thumb" role="img" aria-label="Meridian Finance dashboard screenshot placeholder">
+              <span class="project-thumb-label" aria-hidden="true">Meridian Finance</span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta" aria-label="Category: Financial technology">Fintech · 2024</p>
+              <h3 id="proj1-title">Meridian Finance Dashboard</h3>
+              <p>
+                End-to-end redesign of a wealth management platform, reducing task
+                completion time by 38 % while meeting WCAG 2.2 AA across all flows.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag">React</li>
+                <li class="tag">D3.js</li>
+                <li class="tag">Node.js</li>
+                <li class="tag">PostgreSQL</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" aria-label="View Meridian Finance case study">Case study ↗</a>
+                <a href="#" aria-label="View Meridian Finance source code on GitHub">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" role="listitem" aria-labelledby="proj2-title">
+            <div class="project-thumb" role="img" aria-label="Folio CMS editor screenshot placeholder" style="background: #d4e8d0;">
+              <span class="project-thumb-label" aria-hidden="true" style="color: #3a6b35;">Folio CMS</span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta" aria-label="Category: Developer tooling">Dev Tools · 2023</p>
+              <h3 id="proj2-title">Folio — Headless CMS</h3>
+              <p>
+                Open-source headless CMS with a block-based editor, real-time
+                collaboration, and a GraphQL API serving 1,200 + active installations.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag">Next.js</li>
+                <li class="tag">GraphQL</li>
+                <li class="tag">Prisma</li>
+                <li class="tag">WebSockets</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" aria-label="View Folio CMS live demo">Live demo ↗</a>
+                <a href="#" aria-label="View Folio CMS source code on GitHub">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+          <article class="project-card" role="listitem" aria-labelledby="proj3-title">
+            <div class="project-thumb" role="img" aria-label="Chorus design system documentation screenshot placeholder" style="background: #ddd5e8;">
+              <span class="project-thumb-label" aria-hidden="true" style="color: #5a3d7a;">Chorus DS</span>
+            </div>
+            <div class="project-body">
+              <p class="project-meta" aria-label="Category: Design systems">Design System · 2022</p>
+              <h3 id="proj3-title">Chorus Design System</h3>
+              <p>
+                Accessible component library and documentation site adopted by four
+                product teams, reducing UI inconsistencies by 60 % in six months.
+              </p>
+              <ul class="tag-list" aria-label="Technologies used">
+                <li class="tag">Storybook</li>
+                <li class="tag">ARIA</li>
+                <li class="tag">CSS Tokens</li>
+                <li class="tag">Figma</li>
+              </ul>
+              <div class="project-links">
+                <a href="#" aria-label="View Chorus Design System documentation">Docs ↗</a>
+                <a href="#" aria-label="View Chorus Design System source code on GitHub">GitHub ↗</a>
+              </div>
+            </div>
+          </article>
+
+        </div>
+      </div>
+    </section>
+
+    <!-- Experience -->
+    <section id="experience" aria-labelledby="exp-heading">
+      <div class="section-wrap">
+        <header class="section-header">
+          <span class="section-number" aria-hidden="true">03</span>
+          <h2 id="exp-heading">Experience</h2>
+        </header>
+
+        <ol class="timeline" aria-label="Work history timeline">
+          <li class="timeline-item">
+            <time class="timeline-period" datetime="2022">2022 — Present</time>
+            <h3>Senior Front-End Engineer</h3>
+            <p class="timeline-company">Watershed Labs · Los Angeles, CA</p>
+            <p class="timeline-desc">
+              Led accessibility remediation initiative achieving WCAG 2.2 AA compliance across
+              all customer-facing surfaces. Architected micro-frontend framework adopted org-wide.
+            </p>
+          </li>
+
+          <li class="timeline-item">
+            <time class="timeline-period" datetime="2020">2020 — 2022</time>
+            <h3>Full-Stack Developer</h3>
+            <p class="timeline-company">Tangent Studio · Remote</p>
+            <p class="timeline-desc">
+              Delivered e-commerce and SaaS projects for clients in fintech and media.
+              Built real-time features with WebSockets and optimised Core Web Vitals.
+            </p>
+          </li>
+
+          <li class="timeline-item">
+            <time class="timeline-period" datetime="2018">2018 — 2020</time>
+            <h3>UI / UX Designer</h3>
+            <p class="timeline-company">Signal Creative · San Francisco, CA</p>
+            <p class="timeline-desc">
+              Designed and prototyped user interfaces for mobile and web. Conducted
+              usability studies and maintained the internal component library.
+            </p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact" aria-labelledby="contact-heading">
+      <div class="section-wrap">
+        <header class="section-header">
+          <span class="section-number" aria-hidden="true">04</span>
+          <h2 id="contact-heading">Get in touch</h2>
+        </header>
+
+        <div class="contact-grid">
+          <div class="contact-info">
+            <p>
+              I'm currently open to full-time roles and select freelance projects.
+              Whether you have a question or just want to say hello — my inbox is open.
+            </p>
+
+            <ul class="contact-details" aria-label="Contact details">
+              <li>
+                <span class="detail-label">Email</span>
+                <a href="mailto:hello@alexrivera.dev" aria-label="Send email to hello@alexrivera.dev">
+                  hello@alexrivera.dev
+                </a>
+              </li>
+              <li>
+                <span class="detail-label">LinkedIn</span>
+                <a href="https://linkedin.com/in/alexrivera" rel="noopener noreferrer" target="_blank"
+                   aria-label="Alex Rivera on LinkedIn (opens in new tab)">
+                  /in/alexrivera
+                </a>
+              </li>
+              <li>
+                <span class="detail-label">GitHub</span>
+                <a href="https://github.com/alexrivera" rel="noopener noreferrer" target="_blank"
+                   aria-label="Alex Rivera on GitHub (opens in new tab)">
+                  @alexrivera
+                </a>
+              </li>
+              <li>
+                <span class="detail-label">Location</span>
+                <span>Los Angeles, CA (UTC−8)</span>
+              </li>
+            </ul>
+          </div>
+
+          <!-- Accessible contact form -->
+          <form
+            class="contact-form"
+            id="contact-form"
+            aria-label="Contact form"
+            novalidate
+          >
+            <!-- Live region for announcements -->
+            <div
+              id="form-status"
+              class="form-status"
+              role="status"
+              aria-live="polite"
+              aria-atomic="true"
+            ></div>
+
+            <div class="form-row">
+              <div class="field">
+                <label for="contact-name">
+                  Name <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="text"
+                  id="contact-name"
+                  name="name"
+                  autocomplete="name"
+                  required
+                  aria-required="true"
+                  aria-describedby="name-error"
+                  placeholder="Your full name"
+                />
+                <span id="name-error" class="field-error" role="alert"></span>
+              </div>
+
+              <div class="field">
+                <label for="contact-email">
+                  Email <span class="required-mark" aria-hidden="true">*</span>
+                </label>
+                <input
+                  type="email"
+                  id="contact-email"
+                  name="email"
+                  autocomplete="email"
+                  required
+                  aria-required="true"
+                  aria-describedby="email-error"
+                  placeholder="you@example.com"
+                />
+                <span id="email-error" class="field-error" role="alert"></span>
+              </div>
+            </div>
+
+            <div class="field">
+              <label for="contact-subject">
+                Subject <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <select
+                id="contact-subject"
+                name="subject"
+                required
+                aria-required="true"
+                aria-describedby="subject-error"
+              >
+                <option value="" disabled selected>Select a topic…</option>
+                <option value="opportunity">Full-time opportunity</option>
+                <option value="freelance">Freelance project</option>
+                <option value="collab">Collaboration</option>
+                <option value="other">Other</option>
+              </select>
+              <span id="subject-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div class="field">
+              <label for="contact-message">
+                Message <span class="required-mark" aria-hidden="true">*</span>
+              </label>
+              <textarea
+                id="contact-message"
+                name="message"
+                rows="6"
+                required
+                aria-required="true"
+                aria-describedby="message-error message-hint"
+                placeholder="Tell me what you're working on…"
+              ></textarea>
+              <span id="message-hint" class="field-error" style="color: var(--muted); display:block;">
+                Minimum 20 characters.
+              </span>
+              <span id="message-error" class="field-error" role="alert"></span>
+            </div>
+
+            <div>
+              <button type="submit" class="btn btn-primary">
+                Send message
+              </button>
+            </div>
+          </form>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ░░ Site footer ░░ -->
+  <footer role="contentinfo">
+    <div class="footer-inner">
+      <div>
+        <p class="footer-brand">Alex<em>Rivera</em></p>
+        <p class="footer-copy">Full-Stack Developer &amp; UX Designer · Los Angeles, CA</p>
+      </div>
+
+      <nav aria-label="Footer navigation">
+        <ul role="list">
+          <li><a href="#hero">Home</a></li>
+          <li><a href="#about">About</a></li>
+          <li><a href="#work">Work</a></li>
+          <li><a href="#experience">Experience</a></li>
+          <li><a href="#contact">Contact</a></li>
+        </ul>
+      </nav>
+    </div>
+
+    <div class="footer-bottom">
+      <p>
+        <small>
+          &copy; <time datetime="2025">2025</time> Alex Rivera. All rights reserved.
+        </small>
+      </p>
+      <p>
+        <small>Built with semantic HTML5, CSS, &amp; vanilla JS.</small>
+      </p>
+    </div>
+  </footer>
+
+  <!-- ░░ Scripts ░░ -->
+  <script>
+    /* ── Mobile nav toggle ── */
+    const toggle = document.querySelector('.nav-toggle');
+    const nav    = document.getElementById('primary-nav');
+
+    toggle.addEventListener('click', () => {
+      const expanded = toggle.getAttribute('aria-expanded') === 'true';
+      toggle.setAttribute('aria-expanded', String(!expanded));
+      nav.classList.toggle('open');
+    });
+
+    /* Close nav on link click (mobile) */
+    nav.querySelectorAll('a').forEach(link => {
+      link.addEventListener('click', () => {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+      });
+    });
+
+    /* Close nav on Escape */
+    document.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && nav.classList.contains('open')) {
+        toggle.setAttribute('aria-expanded', 'false');
+        nav.classList.remove('open');
+        toggle.focus();
+      }
+    });
+
+    /* ── Update aria-current on scroll ── */
+    const sections = document.querySelectorAll('section[id]');
+    const navLinks = document.querySelectorAll('nav[aria-label="Main navigation"] a');
+
+    const observer = new IntersectionObserver(entries => {
+      entries.forEach(entry => {
+        if (entry.isIntersecting) {
+          navLinks.forEach(link => {
+            const isCurrent = link.getAttribute('href') === '#' + entry.target.id;
+            link.setAttribute('aria-current', isCurrent ? 'page' : 'false');
+          });
+        }
+      });
+    }, { rootMargin: '-40% 0px -55% 0px' });
+
+    sections.forEach(s => observer.observe(s));
+
+    /* ── Contact form validation ── */
+    const form       = document.getElementById('contact-form');
+    const statusEl   = document.getElementById('form-status');
+
+    function showError(inputId, errorId, message) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      input.classList.add('error');
+      input.setAttribute('aria-invalid', 'true');
+      error.textContent = message;
+      error.classList.add('visible');
+    }
+
+    function clearError(inputId, errorId) {
+      const input = document.getElementById(inputId);
+      const error = document.getElementById(errorId);
+      input.classList.remove('error');
+      input.removeAttribute('aria-invalid');
+      error.textContent = '';
+      error.classList.remove('visible');
+    }
+
+    function validateField(id, errorId, validator) {
+      const el = document.getElementById(id);
+      el.addEventListener('blur', () => {
+        const msg = validator(el.value.trim());
+        if (msg) showError(id, errorId, msg);
+        else      clearError(id, errorId);
+      });
+    }
+
+    validateField('contact-name', 'name-error', v =>
+      v.length < 2 ? 'Please enter your full name (at least 2 characters).' : '');
+
+    validateField('contact-email', 'email-error', v =>
+      !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Please enter a valid email address.' : '');
+
+    validateField('contact-subject', 'subject-error', v =>
+      !v ? 'Please select a topic.' : '');
+
+    validateField('contact-message', 'message-error', v =>
+      v.length < 20 ? 'Message must be at least 20 characters.' : '');
+
+    form.addEventListener('submit', e => {
+      e.preventDefault();
+      let valid = true;
+
+      const checks = [
+        { id: 'contact-name',    err: 'name-error',    fn: v => v.length < 2 ? 'Please enter your full name.' : '' },
+        { id: 'contact-email',   err: 'email-error',   fn: v => !/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(v) ? 'Please enter a valid email.' : '' },
+        { id: 'contact-subject', err: 'subject-error', fn: v => !v ? 'Please select a topic.' : '' },
+        { id: 'contact-message', err: 'message-error', fn: v => v.length < 20 ? 'Message must be at least 20 characters.' : '' },
+      ];
+
+      let firstError = null;
+      checks.forEach(({ id, err, fn }) => {
+        const val = document.getElementById(id).value.trim();
+        const msg = fn(val);
+        if (msg) {
+          showError(id, err, msg);
+          if (!firstError) firstError = document.getElementById(id);
+          valid = false;
+        } else {
+          clearError(id, err);
+        }
+      });
+
+      if (!valid) {
+        firstError.focus();
+        statusEl.className = 'form-status error-msg';
+        statusEl.textContent = 'Please correct the errors above before submitting.';
+        return;
+      }
+
+      /* Simulate async send */
+      const btn = form.querySelector('button[type="submit"]');
+      btn.disabled = true;
+      btn.textContent = 'Sending…';
+
+      setTimeout(() => {
+        statusEl.className = 'form-status success';
+        statusEl.textContent = '✓ Message sent! I'll get back to you within 48 hours.';
+        form.reset();
+        btn.disabled = false;
+        btn.textContent = 'Send message';
+      }, 1200);
+    });
+  </script>
+</body>
+</html>
